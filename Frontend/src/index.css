@@ -1,0 +1,116 @@
+/* ═══════════════════════════════════════════════════════════
+   ShadowNet — Global Styles & Design System
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Theme */
+  --bg:             #050810;
+  --bg-card:        #0A0F1A;
+  --bg-card-hover:  #0E1425;
+  --card-border:    #1E293B;
+  --primary-text:   #CBD5E1;
+  --secondary-text: #94A3B8;
+  --muted-text:     #475569;
+  --label-text:     #334155;
+
+  /* Classification */
+  --color-benign:       #10B981;
+  --color-ddos:         #F43F5E;
+  --color-dos:          #EF4444;
+  --color-portscan:     #F59E0B;
+  --color-bruteforce:   #A78BFA;
+  --color-bot:          #EC4899;
+  --color-heartbleed:   #DC2626;
+  --color-infiltration: #7C3AED;
+  --color-unknown:      #64748B;
+
+  /* Stats */
+  --stat-total:    #6366F1;
+  --stat-benign:   #10B981;
+  --stat-threats:  #F43F5E;
+  --stat-pct:      #F59E0B;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Fonts */
+  --font-ui:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--primary-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-text);
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(99, 102, 241, 0.3); }
+  50%      { box-shadow: 0 0 20px rgba(99, 102, 241, 0.6); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
